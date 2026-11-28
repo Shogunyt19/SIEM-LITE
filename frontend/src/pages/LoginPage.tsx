@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Shield, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Navigate } from 'react-router-dom'
 import { LoadingSpinner } from '../components/ui/LoadingSpinner'
 
 export default function LoginPage() {
@@ -12,7 +12,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
 
   if (isAuthenticated) {
-    navigate('/', { replace: true })
+    return <Navigate to="/" replace />
   }
 
   const handleSubmit = (e: FormEvent) => {

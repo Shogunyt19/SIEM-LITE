@@ -11,9 +11,13 @@ api.interceptors.request.use(config => {
 api.interceptors.response.use(
   r => r,
   async err => {
-    if (err.response?.status === 401) {
+    const isLoginRequest = err.config?.url?.includes('/auth/login')
+    if (err.response?.status === 401 && !isLoginRequest) {
       localStorage.removeItem('token')
-      window.location.href = '/login'
+      localStorage.removeItem('siem-auth')
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login'
+      }
     }
     return Promise.reject(err)
   }
