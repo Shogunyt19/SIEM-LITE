@@ -1,0 +1,18 @@
+title: RDP Lateral Movement
+status: active
+description: Detects RDP connections that may indicate lateral movement
+author: SIEM Lite
+tags:
+  - attack.t1021.001
+  - attack.lateral-movement
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    destination.port: 3389
+    network.direction: inbound
+  condition: selection
+falsepositives:
+  - Legitimate remote administration
+level: medium

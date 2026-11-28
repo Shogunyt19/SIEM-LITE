@@ -1,0 +1,23 @@
+title: Suspicious Wget/Curl Download
+status: active
+description: Detects download of executables via wget or curl
+author: SIEM Lite
+tags:
+  - attack.t1105
+  - attack.command-and-control
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    process.name:
+      - wget
+      - curl
+    process.args|contains:
+      - ".exe"
+      - ".sh"
+      - ".py"
+  condition: selection
+falsepositives:
+  - Legitimate software downloads
+level: medium

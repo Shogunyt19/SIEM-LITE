@@ -1,0 +1,22 @@
+title: Mass File Deletion
+status: active
+description: Detects mass file deletion which could indicate ransomware
+author: SIEM Lite
+tags:
+  - attack.t1485
+  - attack.impact
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    event.action: "deletion"
+    file.extension:
+      - ".doc"
+      - ".pdf"
+      - ".xlsx"
+      - ".jpg"
+  condition: selection
+falsepositives:
+  - Bulk cleanup scripts
+level: critical

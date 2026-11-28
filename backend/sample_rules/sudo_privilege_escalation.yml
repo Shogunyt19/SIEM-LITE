@@ -1,0 +1,21 @@
+title: Sudo Privilege Escalation
+status: active
+description: Detects unexpected sudo command usage
+author: SIEM Lite
+tags:
+  - attack.t1548
+  - attack.privilege-escalation
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    process.name: sudo
+    process.args|contains:
+      - "/bin/bash"
+      - "/bin/sh"
+      - "su -"
+  condition: selection
+falsepositives:
+  - Legitimate admin activity
+level: high

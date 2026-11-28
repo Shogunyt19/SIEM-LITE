@@ -1,0 +1,21 @@
+title: SQL Injection Attempt in Nginx Logs
+status: active
+description: Detects common SQL injection patterns in HTTP requests
+author: SIEM Lite
+tags:
+  - attack.t1190
+  - attack.initial-access
+logsource:
+  category: webserver
+  product: nginx
+detection:
+  selection:
+    url|contains:
+      - "' OR '"
+      - "UNION SELECT"
+      - "1=1--"
+      - "DROP TABLE"
+  condition: selection
+falsepositives:
+  - Security testing
+level: high

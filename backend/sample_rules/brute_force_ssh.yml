@@ -1,0 +1,18 @@
+title: SSH Brute Force Attack
+status: active
+description: Detects multiple failed SSH login attempts from same source
+author: SIEM Lite
+tags:
+  - attack.t1110
+  - attack.credential-access
+logsource:
+  category: authentication
+  product: linux
+detection:
+  selection:
+    event.action: "failed-logon"
+    process.name: "sshd"
+  condition: selection
+falsepositives:
+  - Legitimate admin lockout
+level: medium

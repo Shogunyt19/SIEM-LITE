@@ -1,0 +1,19 @@
+title: AWS Root Account Login
+status: active
+description: Detects login using the AWS root account
+author: SIEM Lite
+tags:
+  - attack.t1078
+  - attack.initial-access
+logsource:
+  category: cloud
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: "ConsoleLogin"
+    userIdentity.type: "Root"
+  condition: selection
+falsepositives:
+  - Emergency root access
+level: critical

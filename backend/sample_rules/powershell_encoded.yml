@@ -1,0 +1,21 @@
+title: PowerShell Encoded Command Execution
+status: active
+description: Detects PowerShell with encoded command flags
+author: SIEM Lite
+tags:
+  - attack.t1059.001
+  - attack.execution
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    process.name: "powershell.exe"
+    process.args|contains:
+      - "-EncodedCommand"
+      - "-enc "
+      - "-e "
+  condition: selection
+falsepositives:
+  - Legitimate administrative scripts
+level: high

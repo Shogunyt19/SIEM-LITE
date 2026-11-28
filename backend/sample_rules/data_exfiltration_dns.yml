@@ -1,0 +1,17 @@
+title: Potential Data Exfiltration via DNS
+status: active
+description: Detects unusually long DNS queries that could indicate tunneling
+author: SIEM Lite
+tags:
+  - attack.t1048
+  - attack.exfiltration
+logsource:
+  category: dns
+  product: zeek
+detection:
+  selection:
+    dns.question.name|re: ".{50,}"
+  condition: selection
+falsepositives:
+  - Long legitimate domain names
+level: high

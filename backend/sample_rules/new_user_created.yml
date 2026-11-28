@@ -1,0 +1,20 @@
+title: New Local User Account Created
+status: active
+description: Detects creation of new local accounts
+author: SIEM Lite
+tags:
+  - attack.t1136
+  - attack.persistence
+logsource:
+  category: authentication
+  product: linux
+detection:
+  selection:
+    message|contains:
+      - "new user"
+      - "useradd"
+      - "adduser"
+  condition: selection
+falsepositives:
+  - Legitimate user provisioning
+level: medium

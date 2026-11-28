@@ -1,0 +1,20 @@
+{"@timestamp":"2024-11-24T10:00:00Z","remote_addr":"192.168.1.100","method":"GET","url":"/index.php","status":200,"bytes":1234,"http_user_agent":"Mozilla/5.0"}
+{"@timestamp":"2024-11-24T10:01:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/login?user=' OR '1'='1","status":400,"bytes":512,"http_user_agent":"sqlmap/1.6"}
+{"@timestamp":"2024-11-24T10:02:00Z","remote_addr":"203.0.113.1","method":"POST","url":"/admin/login","status":401,"bytes":256,"http_user_agent":"sqlmap/1.6"}
+{"@timestamp":"2024-11-24T10:03:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/?id=1 UNION SELECT username,password FROM users--","status":200,"bytes":2048,"http_user_agent":"Nikto/2.1"}
+{"@timestamp":"2024-11-24T10:04:00Z","remote_addr":"10.0.0.5","method":"GET","url":"/api/users","status":200,"bytes":4096,"http_user_agent":"Mozilla/5.0"}
+{"@timestamp":"2024-11-24T10:05:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/../../../etc/passwd","status":403,"bytes":128,"http_user_agent":"DirBuster-1.0"}
+{"@timestamp":"2024-11-24T10:06:00Z","remote_addr":"203.0.113.2","method":"GET","url":"/wp-admin/","status":404,"bytes":512,"http_user_agent":"WordPress/5.0"}
+{"@timestamp":"2024-11-24T10:07:00Z","remote_addr":"203.0.113.1","method":"POST","url":"/upload.php","status":200,"bytes":8192,"http_user_agent":"curl/7.68.0"}
+{"@timestamp":"2024-11-24T10:08:00Z","remote_addr":"10.0.2.100","method":"GET","url":"/dashboard","status":200,"bytes":16384,"http_user_agent":"Mozilla/5.0"}
+{"@timestamp":"2024-11-24T10:09:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/shell.php?cmd=whoami","status":200,"bytes":64,"http_user_agent":"python-requests/2.28"}
+{"@timestamp":"2024-11-24T10:10:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/shell.php?cmd=cat /etc/shadow","status":200,"bytes":2048,"http_user_agent":"python-requests/2.28"}
+{"@timestamp":"2024-11-24T10:11:00Z","remote_addr":"172.16.0.100","method":"DELETE","url":"/api/data/backup","status":200,"bytes":128,"http_user_agent":"Axios/1.0"}
+{"@timestamp":"2024-11-24T10:12:00Z","remote_addr":"203.0.113.5","method":"GET","url":"/xmlrpc.php","status":200,"bytes":512,"http_user_agent":"Googlebot/2.1"}
+{"@timestamp":"2024-11-24T10:13:00Z","remote_addr":"203.0.113.1","method":"POST","url":"/wp-login.php","status":200,"bytes":1024,"http_user_agent":"Hydra v9.3"}
+{"@timestamp":"2024-11-24T10:14:00Z","remote_addr":"10.0.0.1","method":"GET","url":"/health","status":200,"bytes":64,"http_user_agent":"HealthCheck/1.0"}
+{"@timestamp":"2024-11-24T10:15:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/?q=1' AND SLEEP(5)--","status":200,"bytes":128,"http_user_agent":"sqlmap/1.6"}
+{"@timestamp":"2024-11-24T10:16:00Z","remote_addr":"203.0.113.10","method":"GET","url":"/phpmyadmin/","status":404,"bytes":256,"http_user_agent":"Nmap/7.80"}
+{"@timestamp":"2024-11-24T10:17:00Z","remote_addr":"10.0.2.100","method":"POST","url":"/api/authenticate","status":200,"bytes":512,"http_user_agent":"Mozilla/5.0"}
+{"@timestamp":"2024-11-24T10:18:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/backup.zip","status":200,"bytes":524288,"http_user_agent":"wget/1.21"}
+{"@timestamp":"2024-11-24T10:19:00Z","remote_addr":"203.0.113.1","method":"GET","url":"/admin/../../etc/passwd","status":403,"bytes":128,"http_user_agent":"DirBuster-1.0"}
